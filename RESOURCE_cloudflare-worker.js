@@ -1,5 +1,3 @@
-// Copy this code into your Cloudflare Worker script
-
 export default {
   async fetch(request, env) {
     const corsHeaders = {
@@ -9,32 +7,71 @@ export default {
       'Content-Type': 'application/json'
     };
 
-    // Handle CORS preflight requests
     if (request.method === 'OPTIONS') {
       return new Response(null, { headers: corsHeaders });
     }
 
-    const apiKey = env.OPENAI_API_KEY; // Make sure to name your secret OPENAI_API_KEY in the Cloudflare Workers dashboard
+    if (request.method !== 'POST') {
+      return new Response(JSON.stringify({ error: 'Use POST to send a chat message.' }), {
+        status: 405,
+        headers: corsHeaders
+      });
+    }
+
+    const apiKey = env.OPENAI_API_KEY;
+    if (!apiKey) {
+      return new Response(JSON.stringify({ error: 'The OPENAI_API_KEY Worker secret is not configured.' }), {
+        status: 500,
+        headers: corsHeaders
+      });
+    }
+
     const apiUrl = 'https://api.openai.com/v1/chat/completions';
-    const userInput = await request.json();
+    let userInput;
+    try {
+      userInput = await request.json();
+    } catch {
+      return new Response(JSON.stringify({ error: 'Request body must be valid JSON.' }), {
+        status: 400,
+        headers: corsHeaders
+      });
+    }
+
+    if (!userInput || !Array.isArray(userInput.messages) || userInput.messages.length === 0) {
+      return new Response(JSON.stringify({ error: 'A non-empty messages array is required.' }), {
+        status: 400,
+        headers: corsHeaders
+      });
+    }
 
     const requestBody = {
-      model: 'gpt-4o',
+      model: 'gpt-4.1',
       messages: userInput.messages,
       max_completion_tokens: 300,
     };
 
-    const response = await fetch(apiUrl, {
-      method: 'POST',
-      headers: {
-        'Authorization': `Bearer ${apiKey}`,
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify(requestBody)
+    let response;
+    try {
+      response = await fetch(apiUrl, {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${apiKey}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(requestBody)
+      });
+    } catch {
+      return new Response(JSON.stringify({ error: 'Could not reach the OpenAI API.' }), {
+        status: 502,
+        headers: corsHeaders
+      });
+    }
+
+    const responseText = await response.text();
+
+    return new Response(responseText, {
+      status: response.status,
+      headers: corsHeaders
     });
-
-    const data = await response.json();
-
-    return new Response(JSON.stringify(data), { headers: corsHeaders });
   }
 };

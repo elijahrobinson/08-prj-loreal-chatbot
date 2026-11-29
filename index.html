@@ -3,13 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Chat Assistant</title>
-    <link
-      href="https://fonts.googleapis.com/icon?family=Material+Icons"
-      rel="stylesheet"
+    <meta
+      name="description"
+      content="Discover L'Oréal beauty products and build a routine with the L'Oréal Beauty Assistant."
     />
+    <title>L'Oréal Beauty Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="style.css" />
@@ -17,45 +19,98 @@
 
   <body>
     <div class="page-wrapper">
-      <!------- Header / Branding ------->
       <header class="site-header">
-        <h1 class="site-title">Smart Product Advisor</h1>
+        <a class="brand" href="#" aria-label="L'Oréal Paris home">
+          <img
+            class="brand-logo"
+            src="img/loreal-logo.png"
+            alt="L'Oréal Paris"
+            width="500"
+            height="91"
+          />
+        </a>
+        <span class="header-divider" aria-hidden="true"></span>
+        <p class="header-label">Beauty, thoughtfully discovered</p>
       </header>
 
-      <!------- Chat Area ------->
       <main>
-        <section class="chatbox">
-          <div id="chatWindow" class="chat-window">
-            <!-- messages will be appended here via JS -->
+        <section class="assistant-heading" aria-labelledby="pageTitle">
+          <p class="eyebrow">YOUR PERSONAL BEAUTY GUIDE</p>
+          <h1 id="pageTitle">L'Oréal Beauty Assistant</h1>
+          <p class="page-subtitle">Discover your beauty. Find your routine.</p>
+        </section>
+
+        <section class="chat-card" aria-label="Beauty assistant chat">
+          <div class="chat-card-heading">
+            <div class="assistant-mark" aria-hidden="true">L</div>
+            <div>
+              <p class="assistant-name">L'Oréal Beauty Assistant</p>
+              <p class="assistant-status"><span></span> Here to help you discover</p>
+            </div>
+            <span class="online-label">BEAUTY, WITH YOU</span>
           </div>
 
+          <div class="chat-tools">
+            <p class="suggestion-label">A little inspiration to get started</p>
+            <div class="suggestions" aria-label="Suggested questions">
+              <button type="button" class="suggestion-button" data-prompt="Help me find a skincare routine. What would you like to know about my skin?">
+                Find My Skincare Routine
+              </button>
+              <button type="button" class="suggestion-button" data-prompt="I'd love makeup recommendations. Ask me what look and products I'm interested in.">
+                Makeup Recommendations
+              </button>
+              <button type="button" class="suggestion-button" data-prompt="I need help with my haircare routine. What would you like to know about my hair?">
+                Haircare Help
+              </button>
+              <button type="button" class="suggestion-button" data-prompt="Help me discover L'Oréal products. Ask what category or results I'm interested in.">
+                Discover L'Oréal Products
+              </button>
+            </div>
+          </div>
+
+          <section class="latest-question" aria-live="polite" aria-atomic="true" aria-label="Your latest question">
+            <span class="latest-question-label">YOUR LATEST QUESTION</span>
+            <p id="latestQuestionText">Start a conversation to see your question here.</p>
+          </section>
+
+          <div
+            id="chatWindow"
+            class="chat-window"
+            role="log"
+            aria-label="Conversation"
+            aria-live="polite"
+            aria-relevant="additions text"
+          ></div>
+
           <form id="chatForm" class="chat-form">
-            <label for="userInput" class="visually-hidden">Message</label>
+            <label for="userInput" class="visually-hidden">Your message</label>
             <input
               id="userInput"
               name="userInput"
               type="text"
-              placeholder="Ask me about products or routines…"
+              placeholder="Ask about skincare, makeup, haircare..."
               autocomplete="off"
+              maxlength="2000"
               required
             />
-            <button type="submit" id="sendBtn">
-              <span class="material-icons">send</span>
-              <span class="visually-hidden">Send</span>
+            <button type="submit" id="sendBtn" aria-label="Send message">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4.5 12h14M12 5.5l6.5 6.5-6.5 6.5" />
+              </svg>
             </button>
           </form>
+
+          <p class="disclaimer">
+            Recommendations are for informational purposes only. Please check product
+            ingredients and consult a qualified professional if you have sensitivities
+            or medical concerns.
+          </p>
         </section>
       </main>
 
-      <!------- Footer Links ------->
       <footer class="site-footer">
-        <p>&copy; 2025 Company Name. All rights reserved.</p>
-        <nav>
-          <!-- These URLs are placeholders -->
-          <a href="#">Privacy Policy</a>
-          <a href="#">Terms of Use</a>
-          <a href="#">Contact</a>
-        </nav>
+        <p>Because you're worth it.</p>
+        <span>© L'Oréal Beauty Assistant</span>
       </footer>
     </div>
 
